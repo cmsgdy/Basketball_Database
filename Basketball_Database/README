@@ -1,0 +1,11 @@
+This Python application connects to a MySQL database to manage a basketball league database. 
+
+First you need to download the files, Phase3.py(the python program) and
+schema.sql(code for creating all the tables)
+
+Next you need to install the MySQL connector. If pip is not installed that will need to be done first. Once pip is installed you can install the MySQL connector package with pip install mysql-connector-python
+
+Then in sql you can create the data base with tables manually or the downloaded schema file. You can insert fake data using INSERT INTO statements
+
+In Phase3.py edit the connection settings to your credentials. Once you do this the data base should be connected and you are able to use the functions. 
+

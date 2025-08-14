@@ -1,0 +1,87 @@
+CREATE SCHEMA LEAGUE;
+
+CREATE TABLE LEAGUE.Coach (
+    coach_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    start_year INT NOT NULL
+);
+
+CREATE TABLE LEAGUE.Team (
+    team_id INT PRIMARY KEY,
+    founded_year INT NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    state VARCHAR(100) NOT NULL,
+    coach_id INT NOT NULL,
+    FOREIGN KEY (coach_id) REFERENCES Coach(coach_id)
+);
+
+CREATE TABLE LEAGUE.Player (
+    player_id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    age INT NOT NULL,
+    position VARCHAR(2) NOT NULL CHECK (position IN ('PG', 'SG', 'SF', 'PF', 'C')),
+    team_id INT NOT NULL,
+    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+);
+
+CREATE TABLE LEAGUE.Game (
+    game_id INT PRIMARY KEY,
+    date DATE NOT NULL,
+    points_scored INT NOT NULL,
+    outcome VARCHAR(5) NOT NULL CHECK (outcome IN ('W', 'L')),
+    team_id INT NOT NULL,
+    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+);
+
+CREATE TABLE LEAGUE.Player_Stats (
+    player_id INT PRIMARY KEY,
+    avg_points DECIMAL(5,2) NOT NULL,
+    avg_rebounds DECIMAL(5,2) NOT NULL,
+    avg_assist DECIMAL(5,2) NOT NULL,
+    FOREIGN KEY (player_id) REFERENCES Player(player_id)
+);
+
+CREATE TABLE LEAGUE.Championships_Won (
+    team_id INT NOT NULL,
+    year INT NOT NULL,
+    PRIMARY KEY (team_id, year),
+    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+);
+
+CREATE TABLE LEAGUE.Previous_Teams (
+    player_id INT NOT NULL,
+    team_id INT NOT NULL,
+    PRIMARY KEY (player_id, team_id),
+    FOREIGN KEY (player_id) REFERENCES Player(player_id),
+    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+);
+
+INSERT INTO LEAGUE.Coach (coach_id, name, start_year) VALUES
+(1, 'John Thompson', 2015),
+(2, 'Mike Carter', 2018),
+(3, 'Alex Rivera', 2020);
+
+INSERT INTO LEAGUE.Team (team_id, founded_year, city, state, coach_id) VALUES
+(101, 1998, 'Chicago', 'IL', 1),
+(102, 2005, 'Los Angeles', 'CA', 2),
+(103, 2010, 'Miami', 'FL', 3);
+
+INSERT INTO LEAGUE.Player (player_id, name, age, position, team_id) VALUES
+(1001, 'Jake Miller', 25, 'PG', 101),
+(1002, 'Eric Yang', 28, 'SG', 101),
+(1003, 'Ryan Lee', 22, 'SF', 102),
+(1004, 'Tom Briggs', 30, 'PF', 102),
+(1005, 'James Fields', 24, 'C', 103);
+
+INSERT INTO LEAGUE.Game (game_id, date, points_scored, outcome, team_id) VALUES
+(201, '2025-04-01', 95, 'W', 101),
+(202, '2025-04-03', 89, 'L', 102),
+(203, '2025-04-04', 102, 'W', 103);
+
+INSERT INTO LEAGUE.Player_Stats (player_id, avg_points, avg_rebounds, avg_assist) VALUES
+(1001, 15.2, 3.1, 6.8),
+(1002, 18.4, 4.0, 2.2),
+(1003, 12.0, 5.5, 3.9),
+(1004, 10.5, 7.0, 1.4),
+(1005, 14.7, 9.3, 2.0);
+
